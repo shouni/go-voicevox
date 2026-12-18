@@ -49,7 +49,7 @@ func TestLoadStylesBuildsStyleMaps(t *testing.T) {
 	}
 }
 
-// An embedded list being newer than the engine is normal. Even when the engine does not return
+// A caller's roster being newer than the engine is normal. Even when the engine does not return
 // the default style, the first style actually built becomes the fallback.
 func TestLoadStylesFallsBackToAvailableStyle(t *testing.T) {
 	client := stubSpeakerClient{

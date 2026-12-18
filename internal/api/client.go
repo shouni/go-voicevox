@@ -15,9 +15,9 @@ import (
 
 // Requester is the interface Client uses for HTTP.
 //
-// It is declared here, by its consumer. The implementation is go-http-kit's httpkit.Client,
-// with retries and error handling, but this layer does not import it. That package exposes
-// interfaces split by use, while only two methods are called here.
+// It is declared here, by its consumer, and the caller supplies the implementation (for
+// example go-http-kit's httpkit.Client, or a plain net/http wrapper). This layer imports no
+// HTTP client library and calls only these two methods.
 type Requester interface {
 	// SendBytes executes a prepared request and returns the response body.
 	SendBytes(req *http.Request) ([]byte, error)

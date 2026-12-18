@@ -8,9 +8,9 @@ import (
 // ErrAPINetwork is a custom error type for a transport failure in an API call, or for the
 // final failure after retries.
 //
-// 4xx / 5xx responses are included. Status-code handling and retries are go-http-kit's job,
-// and this layer only receives the final outcome. There was once a dedicated status error
-// type, but nothing ever created one, so it was removed.
+// 4xx / 5xx responses are included. Status-code handling and retries belong to the caller's
+// Requester, and this layer only receives the final outcome, so there is no separate status
+// error type.
 type ErrAPINetwork struct {
 	Endpoint   string
 	WrappedErr error
