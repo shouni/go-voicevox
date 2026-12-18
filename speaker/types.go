@@ -11,9 +11,9 @@ type vvStyle struct {
 
 // vvSpeaker is one speaker in a /speakers response.
 //
-// Both the embedded speakers.json and the response fetched from the engine at startup are
-// read with this type. They are the same shape from the same endpoint, so there is no reason
-// for separate types.
+// Both the caller's roster (a saved /speakers response) and the response fetched from the
+// engine at startup are read with this type. They are the same shape from the same endpoint,
+// so there is no reason for separate types.
 type vvSpeaker struct {
 	Name   string    `json:"name"`
 	Styles []vvStyle `json:"styles"`
