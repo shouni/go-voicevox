@@ -46,7 +46,7 @@ func (r *styleResolver) resolve(ctx context.Context, tag string, baseSpeakerTag 
 
 	fallbackKey, defaultOk := r.styles.GetDefaultTag(baseSpeakerTag)
 	if defaultOk {
-		slog.WarnContext(ctx, "tag from AI output is undefined, applying fallback",
+		slog.WarnContext(ctx, "style tag is undefined, applying the speaker's default style",
 			"segment_index", index,
 			"original_tag", tag,
 			"fallback_key", fallbackKey)
